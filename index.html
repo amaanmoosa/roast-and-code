@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b1b16">
+  <title>Roast &amp; Code — Brew brilliance</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --espresso: #2b1b16;
+      --espresso-light: #39251d;
+      --cream: #f7f0e4;
+      --muted: #c8b9a7;
+      --orange: #ed8b45;
+      --orange-light: #f4a45f;
+      --line: rgba(247, 240, 228, .14);
+      --radius: 20px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--espresso);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand span { color: var(--orange); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    nav a:hover, footer a:hover { color: var(--orange-light); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #24150f;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+    }
+
+    .button.small {
+      min-height: 40px;
+      padding-inline: 17px;
+      font-size: .9rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 56px;
+      padding: 88px 0 96px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--orange-light);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(3.2rem, 8vw, 6.6rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    .hero-copy {
+      max-width: 530px;
+      margin: 24px 0 30px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 390px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(237, 139, 69, .28), transparent 47%),
+        linear-gradient(145deg, #493026, #21140f 72%);
+    }
+
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(247, 240, 228, .13);
+      border-radius: 50%;
+    }
+
+    .hero-art::before { width: 330px; height: 330px; }
+    .hero-art::after { width: 250px; height: 250px; }
+
+    .cup {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 180px;
+      height: 150px;
+      place-items: center;
+      border-radius: 18px 18px 58px 58px;
+      background: linear-gradient(135deg, #f8efe1, #d6c4ab);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      transform: rotate(-7deg);
+    }
+
+    .cup::before {
+      position: absolute;
+      top: 24px;
+      right: -48px;
+      width: 56px;
+      height: 62px;
+      border: 12px solid #e7d7c1;
+      border-left: 0;
+      border-radius: 0 30px 30px 0;
+      content: "";
+    }
+
+    .cup::after {
+      position: absolute;
+      top: -18px;
+      left: 10px;
+      width: 160px;
+      height: 36px;
+      border-radius: 50%;
+      background: #6e3d27;
+      box-shadow: inset 0 7px 0 rgba(255, 255, 255, .12);
+      content: "";
+    }
+
+    .cup-mark {
+      margin-top: 16px;
+      color: var(--espresso);
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -.1em;
+    }
+
+    .steam {
+      position: absolute;
+      top: 65px;
+      left: 50%;
+      color: var(--cream);
+      font-size: 3rem;
+      opacity: .68;
+      transform: translateX(-50%);
+    }
+
+    section { padding: 76px 0; }
+
+    .section-heading {
+      max-width: 620px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .section-heading p {
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--espresso-light);
+    }
+
+    .icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(237, 139, 69, .14);
+      color: var(--orange-light);
+      font-size: 1.35rem;
+    }
+
+    .card h3 {
+      margin: 0 0 9px;
+      font-size: 1.14rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .pricing {
+      padding-top: 20px;
+    }
+
+    .price-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 34px;
+      border: 1px solid rgba(237, 139, 69, .4);
+      border-radius: 26px;
+      background: linear-gradient(120deg, #3a251d, #2b1b16);
+    }
+
+    .price-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .price-card p {
+      max-width: 570px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .price {
+      margin-bottom: 14px;
+      text-align: right;
+      font-size: 2.2rem;
+      font-weight: 850;
+      letter-spacing: -.06em;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      nav a:not(.button) { display: none; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 64px 0 72px;
+      }
+
+      .hero-art { min-height: 300px; }
+
+      .features { grid-template-columns: 1fr; }
+
+      .price-card {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+
+      .price { text-align: left; }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Roast and Code home">Roast <span>&amp;</span> Code</a>
+      <nav aria-label="Main navigation">
+        <a href="#benefits">Why us</a>
+        <a href="#pricing">Coffee</a>
+        <a class="button small" href="#pricing">Shop Now</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Specialty coffee for curious minds</p>
+          <h1 id="hero-title">Brew brilliance.</h1>
+          <p class="hero-copy">Specialty coffee for curious minds, late-night builds, and better breaks.</p>
+          <a class="button" href="#pricing">Shop Now <span aria-hidden="true">&nbsp;→</span></a>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Illustration of a warm cup of coffee">
+          <span class="steam" aria-hidden="true">〰</span>
+          <div class="cup"><span class="cup-mark">R&amp;C</span></div>
+        </div>
+      </section>
+
+      <section id="benefits" aria-labelledby="benefits-title">
+        <div class="section-heading">
+          <p class="eyebrow">A better daily brew</p>
+          <h2 id="benefits-title">Good coffee. Clear head. Great ideas.</h2>
+          <p>Made for the moments between lectures, commits, and whatever comes next.</p>
+        </div>
+
+        <div class="features">
+          <article class="card">
+            <div class="icon" aria-hidden="true">✦</div>
+            <h3>Small-batch beans</h3>
+            <p>Small-batch beans chosen for rich, balanced flavor.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">☕</div>
+            <h3>Freshly roasted</h3>
+            <p>Freshly roasted for a smoother, more satisfying cup.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">♡</div>
+            <h3>Thoughtfully sourced</h3>
+            <p>Thoughtfully sourced—so your coffee break feels good, too.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <p class="eyebrow">Your next favorite cup</p>
+          <h2 id="pricing-title">Bring the good stuff home.</h2>
+        </div>
+
+        <article class="price-card">
+          <div>
+            <h3>The Daily Driver</h3>
+            <p>A versatile, smooth specialty roast for focused mornings, study breaks, and late-night builds. Whole bean, 12 oz.</p>
+          </div>
+          <div>
+            <div class="price">$18 <small>/ bag</small></div>
+            <a class="button" href="mailto:hello@roastandcode.example?subject=The%20Daily%20Driver">Shop Now</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <a class="brand" href="#">Roast <span>&amp;</span> Code</a>
+        <p>Great coffee for whatever you’re building. © 2025 Roast &amp; Code.</p>
+        <a href="mailto:hello@roastandcode.example">Get in touch</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
